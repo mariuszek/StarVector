@@ -1,0 +1,193 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://crt_overlay.tscn" id="2_crt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.0196078, 0.0156863, 0.0392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.0313726, 0.0313726, 0.0627451, 0.823529)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0.941176, 1, 0.2)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 20
+
+[node name="MainMenu" type="Control"]
+layout_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="Panel" parent="."]
+layout_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(460, 560)
+layout_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -280.0
+offset_right = 230.0
+offset_right = 230.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="LogoContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+alignment = 1
+
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/LogoContainer"]
+theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.941176, 1, 0.4)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "NEON REACH"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/LogoContainer"]
+theme_override_colors/font_color = Color(0.54902, 0.552941, 0.627451, 1)
+theme_override_font_sizes/font_size = 10
+text = "TACTICAL 2D FLIGHT SIMULATOR"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_preset = 0
+theme_override_constants/separation = 1
+
+[node name="PilotIDGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_preset = 0
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/PilotIDGroup"]
+theme_override_colors/font_color = Color(0.54902, 0.552941, 0.627451, 1)
+theme_override_font_sizes/font_size = 9
+text = "PILOT REGISTRATION ID"
+
+[node name="PilotIDInput" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/PilotIDGroup"]
+custom_minimum_size = Vector2(0, 36)
+placeholder_text = "ENTER CALLSIGN..."
+alignment = 1
+max_length = 16
+keep_editing_on_text_submit = true
+
+[node name="ColorGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_preset = 0
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup"]
+theme_override_colors/font_color = Color(0.54902, 0.552941, 0.627451, 1)
+theme_override_font_sizes/font_size = 9
+text = "TRANSPONDER FREQUENCY (NEON CORE)"
+
+[node name="ColorsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup"]
+layout_preset = 0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BtnCyan" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup/ColorsRow"]
+custom_minimum_size = Vector2(44, 34)
+theme_override_colors/icon_normal_color = Color(0, 0.941176, 1, 1)
+text = "CYN"
+
+[node name="BtnMagenta" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup/ColorsRow"]
+custom_minimum_size = Vector2(44, 34)
+theme_override_colors/icon_normal_color = Color(1, 0, 0.470588, 1)
+text = "MAG"
+
+[node name="BtnGreen" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup/ColorsRow"]
+custom_minimum_size = Vector2(44, 34)
+theme_override_colors/icon_normal_color = Color(0.223529, 1, 0.0784314, 1)
+text = "GRN"
+
+[node name="BtnGold" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup/ColorsRow"]
+custom_minimum_size = Vector2(44, 34)
+theme_override_colors/icon_normal_color = Color(1, 0.662745, 0, 1)
+text = "GLD"
+
+[node name="BtnPurple" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ColorGroup/ColorsRow"]
+custom_minimum_size = Vector2(44, 34)
+theme_override_colors/icon_normal_color = Color(0.611765, 0, 1, 1)
+text = "PRP"
+
+[node name="ServerGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_preset = 0
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ServerGroup"]
+theme_override_colors/font_color = Color(0.54902, 0.552941, 0.627451, 1)
+theme_override_font_sizes/font_size = 9
+text = "SELECT NETWORK NODE (SIMULATED LATENCY)"
+
+[node name="EUServer" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ServerGroup"]
+custom_minimum_size = Vector2(0, 36)
+text = "[EU-CENTRAL] KRONOS GATEWAY // 35 ms"
+alignment = 0
+
+[node name="USServer" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ServerGroup"]
+custom_minimum_size = Vector2(0, 36)
+text = "[US-EAST] HELIOS STATION // 85 ms"
+alignment = 0
+
+[node name="APServer" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ServerGroup"]
+custom_minimum_size = Vector2(0, 36)
+text = "[AP-SOUTH] OBERON SECTOR // 215 ms"
+alignment = 0
+
+[node name="LaunchButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_colors/font_color = Color(0, 0.941176, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "INITIATE SYSTEM LAUNCH"
+
+[node name="Footer" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+theme_override_colors/font_color = Color(0.54902, 0.552941, 0.627451, 0.6)
+theme_override_font_sizes/font_size = 8
+text = "CLIENT V1.4.0-MOCK // DATA LINK SECURE"
+horizontal_alignment = 1
+
+[node name="CrtOverlay" parent="." instance=ExtResource("2_crt")]
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/ServerGroup/EUServer" to="." method="_on_eu_server_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/ServerGroup/USServer" to="." method="_on_us_server_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/ServerGroup/APServer" to="." method="_on_ap_server_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/LaunchButton" to="." method="_on_launch_button_pressed"]
