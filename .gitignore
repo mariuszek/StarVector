@@ -1,0 +1,13 @@
+# Logs
+*.log
+
+# Godot-specific files
+.godot/
+*.translation
+
+# System files
+.DS_Store
+.vscode/
+.idea/
+.claude/
+.codemie/
